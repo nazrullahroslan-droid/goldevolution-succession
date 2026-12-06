@@ -1,0 +1,21 @@
+# Status — 6 Dec 2026
+
+## Done
+- `SUCCESSION.md` rewritten from zero (5 Dec 2026), 12 parts; sections A–E of the open questions answered by the owner; review pass done; a "readiness check" (what N and M could do if the owner were unavailable tonight) added to section 2.
+- Moved into its own private project on 6 Dec 2026 (owner's request) so the operations project stays for daily work.
+
+## Owner action list (things only the owner can do, in this order)
+1. **Google account:** 2-step verification with a passkey or security key; print backup codes; set up Google Inactive Account Manager naming N and/or M.
+2. **Password manager** shared by the three founders, emergency access on; record the login method for each service (`SUCCESSION.md` §3.4).
+3. **Add N and M as owners/members** at Supabase, Netlify, GitHub, Stripe, Resend, Anthropic, Namecheap (where allowed).
+4. **Box keys:** give one of the two keys to N or M; ask Certis CISCO what it needs if a key is lost, and what its liability for the contents is.
+5. **Company billing:** decide whether the company (not the owner's personal card) should pay the providers; confirm Netlify Pro fee, the S$275.29 reimbursement, WAPI Sender cancellation (renews 11 Dec).
+6. **Compliance:** tell Claude what M decided on the S$20,000 point; say when to switch on the approved EDD wording (`EDD_TEMPLATES_APPROVED`).
+7. **Lawyer visit:** founders' agreement, wills / how shares pass, authority to act, insurance, bank / box authority (list in `SUCCESSION.md` §10 and the ops repo `OPEN-ITEMS.md`).
+
+## Next (Claude + owner)
+- **Step 2 — SOPs.** First three: (a) confirm a PayNow payment in Aspire — need: which screen, what to match (amount, reference, date), how to spot a fake screenshot; (b) the monthly gold count — who goes, which portal figure to count against, what to do on a mismatch; (c) delivering a bar — steps from "paid" to "customer has it", ID check.
+- **Step 3 — builds (operations project):** pause-new-orders switch · one admin account per founder · encrypted off-site backup. Also pending there: chat-assistant prompt update for the new FAQ; `EDD_TEMPLATES_APPROVED` switch.
+
+## Open questions still unanswered (see `SUCCESSION.md` §12)
+Spare-key arrangement · who may approve bank transfers alone · registered address and ACRA dates · insurance decision · the actual savings-gold purchase trigger · source of manual gold price · who holds the company Gmail's recovery · deputy for the Compliance Officer.
