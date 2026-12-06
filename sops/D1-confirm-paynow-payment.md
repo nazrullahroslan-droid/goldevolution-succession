@@ -1,0 +1,102 @@
+# D1 — Confirm a PayNow payment (Aspire)
+
+**Status: DRAFT — 6 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
+
+| | |
+|---|---|
+| **Purpose** | Make sure no customer is given gold for a PayNow payment that has not actually arrived in the company's bank account. |
+| **Who does it** | The owner (today, even on holiday 🗣 5 Dec 2026) · backup: N or M — all three founders have bank access 🗣 5 Dec 2026 |
+| **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). 🔴 How often the owner actually does path B. |
+| **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). Passwords: kept in 🔴 (no password manager yet — see `SUCCESSION.md` §3.4). |
+| **Last tested / by** | Never tested by N or M. 🔴 |
+| **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
+
+> **🔴 Gaps in this SOP (need the owner):**
+> 1. The exact Aspire screen and which columns to read — not yet written down (§12 item 17).
+> 2. The code auto-approves some PayNow orders **before anyone looks at the bank** (see "How the system decides" below). `SUCCESSION.md` D1 says the owner confirms each PayNow payment in the bank before approving. These two are not the same thing. Which is what really happens today?
+> 3. The admin page that exists to check auto-approved orders against the bank (🏦 Bank Check) was **hidden on 22 Oct 2026 at the owner's request** ✅ (`admin-guide.html`, 6 Dec 2026). So today nothing in the portal reminds anyone to check them. Is the owner checking them another way?
+
+---
+
+## How the system decides (✅ code, read 6 Dec 2026)
+
+When a customer uploads a PayNow receipt screenshot, the function `screen-payment-proof` reads it. **The AI only reads the figures off the picture; fixed code decides.** The order is **approved automatically, gold allocated, with no human looking at the bank**, only if **all** of these are true:
+
+- the receipt shows the company as the recipient;
+- the amount equals the order amount **to the cent**;
+- a bank transaction reference is readable and has **not been used for any other order**, **or** the receipt shows this order's own number (`GE-TXN-…`);
+- the date/time on the receipt, if shown, fits the order (not more than 24 h before it, not after it, not in the future);
+- the same picture file (byte for byte) has not been used before.
+
+Anything else goes to **manual review**, and the admin is emailed. A wrong recipient, a re-used picture or a re-used bank reference ends the order as failed.
+
+**What the code cannot know:** whether the money really arrived. A well-edited screenshot with a new reference can pass. **The screenshot is never proof of payment. The credit in Aspire is.**
+
+## Before you start
+- You are in the admin portal and can open the order's 🧾 Proof (the screenshot).
+- You can open the company's Aspire account (web or app) and see **incoming** credits.
+- 🔴 Which Aspire account receives PayNow (the company PayNow ID is on the company's UEN; do not copy it into notes).
+
+## Path A — an order waiting for manual approval
+
+Where: Admin portal → Buy Orders → filter **🔔 Needs review — has proof** ✅ (`admin-guide.html`).
+
+1. Open the order. Note: **customer name / GE number, order number (`GE-TXN-…`), total SGD, grams, time the order was created**.
+2. Open 🧾 Proof and look at the screenshot: recipient is Gold Evolution, amount, date, bank reference.
+3. **Open Aspire. Find the incoming credit.** 🔴 Exact screen. Match all of:
+   - **Amount** — exactly the order total, to the cent. Not "close".
+   - **Date/time** — on or just after the order was created, and not before the receipt's date.
+   - **Reference** — the credit's comment/reference normally carries the customer's order number `GE-TXN-…` or GE number ✅ (admin guide: helpful, not required). 🔴 Whether Aspire shows the payer's bank reference, so it can be compared with the screenshot's.
+4. **Make sure this one credit has not already been used for a different order** — search the portal for the same amount and the same reference. One credit pays one order.
+5. Only if amount, date and reference all match a real credit: click ✅ **Confirm**, choose the bar (the first one offered is the one the system would pick), click **Confirm & Allocate**. ✅ The admin guide says: *never confirm before the payment appears in your bank account — it creates a gold liability with no revenue.*
+
+If the credit is **not there yet**, do not approve. PayNow is normally instant, so a missing credit after a few minutes is a warning sign, not a delay. See "If it goes wrong".
+
+## Path B — an order the system approved by itself
+
+These are already allocated. The bank check afterwards is what protects the company.
+
+1. Each business day, list PayNow orders approved automatically (their note contains `ai_screen:auto_approved` ✅). 🔴 Where the owner sees this list now that Bank Check is hidden.
+2. In Aspire, find each credit as in Path A steps 3–4.
+3. The portal has a statement-matching feature (Aspire CSV/Excel export, read in the browser, not uploaded ✅ `admin-guide.html`, 6 Dec 2026) — only available on the Bank Check page, which is hidden; **the owner can ask for it to be shown again** (a build task for the operations project).
+4. Any auto-approved order with **no matching credit** is urgent — same day. See below.
+
+## "Done" looks like
+- Every PayNow order shown as completed has a matching credit in Aspire (same amount, same date, one order per credit).
+- No order waiting in "Needs review — has proof" for longer than the founders agreed. 🔴 Target time.
+
+## If it goes wrong
+
+| Symptom | What to do | Who |
+|---|---|---|
+| Credit not in Aspire; order still pending | Do **not** approve. Contact the customer neutrally: "We have not yet seen your payment in our account; please send us the bank's payment confirmation." Do not accuse. Wait; check again later. | Owner or N/M |
+| Auto-approved order, no matching credit | Treat as urgent. Do not approve that customer's sell-back (✅ admin guide). Contact the customer neutrally and ask for the bank's own confirmation. If still unpaid: ⊘ **Void** the transaction (reverses the allocation for a savings purchase ✅; for a physical bar, stock must be corrected by hand ✅). Void keeps the record. | Owner · tell M (Compliance Officer) |
+| Credit found but amount is different | Do not approve the order as is. 🔴 Policy: refund difference / ask top-up / reject? Owner to decide; do not improvise. | Owner |
+| Same screenshot or same bank reference used twice | The system rejects this itself; if you see it on two orders, hold both and look at Aspire. | Owner |
+| Customer paid but the order was failed (no proof within 3 h) | The admin can ↩ **Reinstate** a failed PayNow buy order after matching the credit ✅. Note: the hourly sweep must be on the version that skips reinstated orders ✅ (ops `CLAUDE.md`). | Owner |
+| Many orders going to manual review at once | Possibly the AI service has run out of credit (Anthropic top-up, owner 🗣). See D2. | Owner → D2 |
+| Suspected fake / edited receipt | Hold the order. Keep the screenshot (do not delete it). Tell M (Compliance Officer). 🔴 Whether and how to report suspected fraud is not yet written down; ask M. | M |
+
+## How to spot a fake screenshot
+The safe rule is: **do not try to judge the picture — check the bank.** A picture can be edited. Signs worth a second look, but none is proof either way:
+- the amount, recipient or reference looks different in font/alignment from the rest;
+- the date is old, in the future, or before the order existed (the system already rejects these);
+- the reference is one already used on another order (the system rejects this);
+- the screenshot shows "scheduled", "pending" or "submitted" rather than a completed transfer. 🔴 (owner to confirm which words banks show).
+
+## Never
+- Never approve because the screenshot "looks right". **Only a credit in Aspire counts.**
+- Never approve because the customer, an agent or anyone is pressing. Waiting a few hours is always safe.
+- Never write the admin password, the PayNow ID, or any account number in a note, chat or email. Say *where* it is kept.
+- Never tell a customer an untrue reason for a delay. Use neutral, true wording ("we have not yet seen the payment in our account").
+- Never share the single admin login outside the three founders. (Build task, ops project: one admin account per founder — then every approval shows who did it.)
+
+---
+
+## For the owner to answer (next time, a few at a time)
+1. **Today:** do you check Aspire for *every* PayNow order before it is approved, or only for the ones that come to you as "Needs review"? Do you check the auto-approved ones afterwards, and how often?
+2. What does Aspire show you — which screen, and which columns?
+3. Do you want 🏦 Bank Check shown again? (Build task, ops project.)
+
+## Not legal advice. ⚖️ points for the LAWYER VISIT row
+- None added by this SOP.
