@@ -345,6 +345,10 @@ invoices, AML reports, KYC records, settings…) to the Supabase `backups` stora
 **Limits:** it does **not** cover login accounts (`auth` users) or the files in storage (KYC images, invoices, payment proofs) — those depend on Supabase's own project backups.
 **The backup sits in the same Supabase project as the data.** **There is NO off-site copy** 🗣 (owner, 5 Dec 2026: he does not download one). If the Supabase account itself is lost, so is the backup. 🔴 Decide who keeps a copy, how often, and where; the data contains customers' personal data and KYC, so it must be **encrypted** and not put in a public place or in the code repository.
 
+## 8.3b How functions get deployed — and what failed on 6 Dec 2026 ✅ / 🗣
+Two routes: (1) GitHub → Actions → **"Deploy Supabase functions"** (needs the GitHub secret `SUPABASE_ACCESS_TOKEN`, a personal token from the Supabase account that **owns or administers** the project — Owner / Administrator / Developer role); (2) paste the function's code into **Supabase → Edge Functions → (function) → Code → Deploy**.
+On 6 Dec 2026 route (1) failed twice: first **401 Invalid access token** (the saved token no longer worked), then **403 "account does not have the necessary privileges"** (the new token was created from an account without rights on the project — most likely the wrong Google account). The owner deployed `chat` by route (2) instead. 🔴 Still to do: find which Google account owns the Supabase project (Organization → Team), make sure N and M are members with at least Developer rights, and replace the GitHub secret with a token from that account. Until then, **only route (2) works**; a successor must know it.
+
 ## 8.4 Supabase CLI ✅
 `supabase link --project-ref znbbnjzhbwkozgtvkbtr` with a personal access token from the dashboard. 🔴 Whose token, and where the replacement is kept.
 
