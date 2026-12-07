@@ -1,13 +1,13 @@
 # D1 — Confirm a PayNow payment (Aspire)
 
-**Status: written 6–7 Dec 2026 from the code and the owner's answers. Waiting for the owner's confirmation of the three points marked 🔴. N and M have not yet practised it.**
+**Status: FINAL (content) — 7 Dec 2026. Every rule below is from the code (✅) or the owner (🗣). One thing is outstanding: N and M have not yet practised it (owner action list in `STATUS.md`); "Last tested" stays "Not yet" until they do.**
 
 | | |
 |---|---|
 | **Purpose** | Make sure no customer is given gold for a PayNow payment that has not actually arrived in the company's bank account. |
 | **Who does it** | The owner (today, even on holiday 🗣 5 Dec 2026) · backup: N or M — all three founders have bank access 🗣 5 Dec 2026 |
 | **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). Path B: a **daily reconciliation** of the bank and Stripe amounts 🗣 7 Dec 2026 (the owner, by the balance check below). |
-| **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). Passwords: kept in 🔴 (no password manager yet — see `SUCCESSION.md` §3.4). |
+| **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). The admin password is **kept in the vault** 🗣 7 Dec 2026 (the vault is being set up first — `SUCCESSION.md` §3.1; until it exists, ask the owner). |
 | **Last tested / by** | **Not yet.** N and M have never done the daily count 🗣 7 Dec 2026. A practice run, owner watching, is on the owner action list (`STATUS.md`). |
 | **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
 
@@ -73,9 +73,9 @@ These are already allocated. The bank check afterwards is what protects the comp
 |---|---|---|
 | Credit not in Aspire; order still pending | Do **not** approve. Contact the customer neutrally: "We have not yet seen your payment in our account; please send us the bank's payment confirmation." Do not accuse. Wait; check again later. | Owner or N/M |
 | Auto-approved order, no matching credit | Treat as urgent. Do not approve that customer's sell-back (✅ admin guide). Contact the customer neutrally and ask for the bank's own confirmation. If still unpaid: ⊘ **Void** the transaction (reverses the allocation for a savings purchase ✅; for a physical bar, stock must be corrected by hand ✅). Void keeps the record. | Owner · tell M (Compliance Officer) |
-| Credit found but **less** than the order total | **Ask the customer to top up, then approve the order** 🗣 7 Dec 2026. Neutral wording only: "We received S$X of the S$Y; please send the remaining S$Z." 🔴 Confirm: approve when the credits quoting that order number add up to the total? | Owner or N/M |
-| Credit found but **more** than the order total | 🔴 Not covered by the owner's rule yet. Do not approve until the owner decides. | Owner |
-| No Aspire item carries the order number | Do not approve on the amount alone. Also check CIMB (a customer who typed the UEN by hand pays there ✅). If still nothing: ask the customer for the bank's own payment confirmation, neutrally. 🔴 Owner to confirm. | Owner or N/M |
+| Credit found but **less** than the order total | **Ask the customer to top up, then approve the order** 🗣 7 Dec 2026. Neutral wording only: "We received S$X of the S$Y; please send the remaining S$Z." The customer quotes the same order number; **approve when the credits quoting that order number add up to the total** 🗣 7 Dec 2026. | Owner or N/M |
+| Credit found but **more** than the order total | **Refund the excess** 🗣 7 Dec 2026, then approve the order for its own total. (How the refund is paid and recorded is outside this SOP.) | Owner |
+| No Aspire item carries the order number | Do not approve on the amount alone. Also check CIMB (a customer who typed the UEN by hand pays there ✅). If still nothing: ask the customer for the bank's own payment confirmation, neutrally. 🗣 7 Dec 2026 (owner agreed). | Owner or N/M |
 | Same screenshot or same bank reference used twice | The system rejects this itself; if you see it on two orders, hold both and look at Aspire. | Owner |
 | Customer paid but the order was failed (no proof within 3 h) | The admin can ↩ **Reinstate** a failed PayNow buy order after matching the credit ✅. Note: the hourly sweep must be on the version that skips reinstated orders ✅ (ops `CLAUDE.md`). | Owner |
 | Many orders going to manual review at once | Possibly the AI service has run out of credit (Anthropic top-up, owner 🗣). See D2. | Owner → D2 |
@@ -97,4 +97,4 @@ The safe rule is: **do not try to judge the picture — check the bank.** A pict
 ---
 
 ## Not legal advice. ⚖️ points for the LAWYER VISIT row
-- ⚖️ If a payment is suspected fake or fraudulent: is there a duty to report, to whom, and by when? (Proposed for the single LAWYER VISIT row in the operations repo's `OPEN-ITEMS.md` — **not yet added; owner's permission asked 7 Dec 2026**.)
+- ⚖️ If a payment is suspected fake or fraudulent: is there a duty to report, to whom, and by when? (Proposed for the single LAWYER VISIT row in the operations repo's `OPEN-ITEMS.md` — owner agreed 7 Dec 2026; added to the row — see `STATUS.md`.)
