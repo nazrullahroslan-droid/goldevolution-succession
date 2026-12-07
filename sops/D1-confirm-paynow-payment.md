@@ -1,12 +1,12 @@
 # D1 — Confirm a PayNow payment (Aspire)
 
-**Status: DRAFT — 6 Dec 2026, owner's answers added 7 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
+**Status: DRAFT — 6 Dec 2026, owner's answers added 7 and 8 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
 
 | | |
 |---|---|
 | **Purpose** | Make sure no customer is given gold for a PayNow payment that has not actually arrived in the company's bank account. |
 | **Who does it** | The owner (today, even on holiday 🗣 5 Dec 2026) · backup: N or M — all three founders have bank access 🗣 5 Dec 2026 |
-| **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). Path B: a **daily reconciliation** of the bank and Stripe amounts 🗣 7 Dec 2026 (🔴 who does it, and how — see end). |
+| **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). Path B: a **daily reconciliation** of the bank and Stripe amounts 🗣 7 Dec 2026 (the owner, by the balance check below). |
 | **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). Passwords: kept in 🔴 (no password manager yet — see `SUCCESSION.md` §3.4). |
 | **Last tested / by** | Never tested by N or M. 🔴 |
 | **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
@@ -14,7 +14,7 @@
 > **🔴 Gaps in this SOP (need the owner):**
 > 1. Aspire screen: **Transactions** 🗣 7 Dec 2026. 🔴 Still missing: which columns/filters (incoming only? date range?) and how a credit's reference looks.
 > 2. ✅ Resolved 7 Dec 2026: the owner checks Aspire **only for orders that need review** 🗣; auto-approved orders are covered by the **daily reconciliation** 🗣 (below).
-> 3. 🏦 Bank Check (the portal page that lists auto-approved orders to tick off) was **hidden on 22 Oct 2026** ✅. The daily reconciliation 🗣 replaces it today. 🔴 Is the reconciliation written down, and can N or M do it?
+> 3. 🏦 Bank Check (the portal page that lists auto-approved orders to tick off) was **hidden on 22 Oct 2026** ✅. The daily balance check (Path B) is what is used instead 🗣. ⚠️ It compares **totals**, not orders — see the limit noted there.
 
 ---
 
@@ -56,10 +56,13 @@ If the credit is **not there yet**, do not approve. PayNow is normally instant, 
 
 These are already allocated. The bank check afterwards is what protects the company.
 
-1. The **daily reconciliation** of bank and Stripe amounts 🗣 7 Dec 2026 is the check for auto-approved orders (their note contains `ai_screen:auto_approved` ✅). 🔴 Write down exactly how it is done and who does it.
-2. Each auto-approved PayNow order must match one credit in Aspire, as in Path A steps 3–4. Card orders match Stripe payments.
-3. The portal has a statement-matching feature (Aspire CSV/Excel export, read in the browser, not uploaded ✅ `admin-guide.html`, 6 Dec 2026) — only available on the Bank Check page, which is hidden; **the owner can ask for it to be shown again** (a build task for the operations project).
-4. Any auto-approved order with **no matching credit** is urgent — same day. See below.
+1. **Who:** the owner does it himself 🗣 8 Dec 2026; **N or M can also do it** 🗣 8 Dec 2026 (they need the shared admin login and their own bank access — 🔴 not yet practised by them).
+2. **What:** at the end of the day, compare the **exact amount** of the portal's estimate with the real balance 🗣 8 Dec 2026. In the portal this is Daily Pricing → **💸 Cash Reserve for Payouts** ✅ (`admin-guide.html`, `admin` 4064684, 6 Dec 2026): the portal works out an estimate per account (last counted balance + completed PayNow orders and other income − sell-backs, paid withdrawals and recorded expenses). Type what the **Aspire and CIMB apps show now, and Stripe's balance**, then **Save Count**. The boxes show the difference from the estimate as you type.
+3. **If the figures differ:** find out what caused the difference and write it in the **Reason for the difference** box for that account 🗣 8 Dec 2026 (box appears under the account; optional in the portal, **required by this SOP**). A reason can be added later with "+ add reason" ✅. Each count is saved with its reason under *Recent counts* and in the Admin Log ✅.
+4. Examples of causes the portal itself lists ✅: a customer who typed the company UEN by hand paid into **CIMB**, not Aspire (change that order to *Received in CIMB* under *Movements since the last count*); an expense or payout paid from CIMB; something a director paid personally; a Stripe payout destination not chosen yet.
+5. A difference you **cannot explain** is urgent the same day: look at the orders approved by the system that day (note contains `ai_screen:auto_approved` ✅) and match each one to a credit in Aspire → Transactions (Path A steps 3–4). 🔴 What to do if still unexplained (who to tell; M as Compliance Officer?).
+
+> ⚠️ **Limit of this check (✅ from the admin guide, 6 Dec 2026):** the estimate is *"worked out from our own records, not from the bank"* and has no bank feed. It shows that the **total** is wrong, not **which order** is missing. Two errors can cancel out. It is a good daily alarm, not a per-order proof. Stripe is not estimated (read from Stripe directly).
 
 ## "Done" looks like
 - Every PayNow order shown as completed has a matching credit in Aspire (same amount, same date, one order per credit).
@@ -94,9 +97,9 @@ The safe rule is: **do not try to judge the picture — check the bank.** A pict
 ---
 
 ## Still to answer (owner)
-1. The daily reconciliation: who does it, when, using what (portal figures vs. Aspire/Stripe statement, or the CSV export)? Can N or M do it?
-2. Aspire Transactions: which filter/columns do you use?
-3. A mismatch found in the reconciliation: what do you do today?
+1. Aspire → Transactions: which filter or columns do you use when you check a review order?
+2. Unexplained difference at the daily count: who do you tell, and after how long?
+3. Has N or M ever done the daily count? (A practice run, with you watching, would let us mark this SOP tested.)
 
 ## Not legal advice. ⚖️ points for the LAWYER VISIT row
 - None added by this SOP.
