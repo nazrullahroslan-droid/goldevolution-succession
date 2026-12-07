@@ -20,6 +20,8 @@
 
 - **Order of work agreed 7 Dec 2026 🗣:** (1) protect the owner's Google account (SOP S1 written 7 Dec 2026 — owner to carry out), (2) set up the vault (Bitwarden, shared with N and M), (3) add N and M at each service, (4) then M1.
 
+- **Open security item (7 Dec 2026):** the owner's personal Facebook account (login for Meta WhatsApp Cloud API) has no 2-step. Also to check: 2-step on GitHub (which also opens Supabase).
+
 ## Next (Claude + owner)
 - **Step 2 — SOPs.** First three: (a) ~~confirm a PayNow payment~~ drafted — still needs the owner's answers (Aspire screen; do auto-approved orders get checked afterwards?); (b) the monthly gold count — who goes, which portal figure to count against, what to do on a mismatch; (c) delivering a bar — steps from "paid" to "customer has it", ID check.
 - **Step 3 — builds (operations project):** pause-new-orders switch · one admin account per founder · encrypted off-site backup. Also pending there: chat-assistant prompt update for the new FAQ; `EDD_TEMPLATES_APPROVED` switch.
