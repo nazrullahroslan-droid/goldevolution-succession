@@ -243,7 +243,7 @@ procedure per row — *purpose, who, how often, steps, "done" looks like, what i
 
 | # | Procedure | Where it is written | Status |
 |---|---|---|---|
-| D1 | Check and approve incoming orders; confirm each PayNow payment really arrived in the bank before approving. **Done by the owner today, including on holiday** 🗣; N and M can help 🗣. **N and M do NOT have their own admin logins — the three founders share one password** 🗣 (5 Dec 2026): see the shared-login risk in §6. **To confirm a PayNow payment the owner checks the Aspire account** 🗣 (SOP drafted 6 Dec 2026: `sops/D1-confirm-paynow-payment.md`; 🔴 exact Aspire screen). ✅ **Code fact (6 Dec 2026):** PayNow orders that pass the AI screen are approved and allocated *before* anyone checks the bank; the 🏦 Bank Check page that ticks them off was hidden on 22 Oct 2026. 🔴 Is the bank checked afterwards today? | `admin-guide.html` (orders); bank check 🔴 | 🔴 partly |
+| D1 | Check and approve incoming orders; confirm each PayNow payment really arrived in the bank before approving. **Done by the owner today, including on holiday** 🗣; N and M can help 🗣. **N and M do NOT have their own admin logins — the three founders share one password** 🗣 (5 Dec 2026): see the shared-login risk in §6. **To confirm a PayNow payment the owner checks the Aspire account** 🗣 (SOP drafted 6 Dec 2026: `sops/D1-confirm-paynow-payment.md`; 🔴 exact Aspire screen). ✅ **Code fact (6 Dec 2026):** PayNow orders that pass the AI screen are approved and allocated *before* anyone checks the bank; the 🏦 Bank Check page that ticks them off was hidden on 22 Oct 2026. 🗣 7 Dec 2026: owner checks Aspire only for orders needing review; a **daily reconciliation** of bank/Stripe covers the rest (🔴 who, how). | `admin-guide.html` (orders); bank check 🔴 | 🔴 partly |
 | D2 | Handle payment proofs the AI did **not** auto-approve (and notice if *all* are failing — credits ran out) | `admin-guide.html` | 🔴 partly |
 | D3 | KYC review of new customers | `admin-guide.html` | 📄 |
 | D4 | Process sell-backs / withdrawals and pay out | `admin-guide.html` | 📄 |
@@ -444,7 +444,7 @@ An AI-written runbook cannot give legal advice. A successor **must** involve the
 **D. System & operations — ANSWERED 5 Dec 2026 (builds later)**
 15. ✅ No pause switch exists (confirmed in the code). 🔴 Build the one-click switch (§7.4)?
 16. ✅ No off-site backup 🗣. 🔴 Who keeps an encrypted copy, how often, where (§8.3)?
-17. ✅ The owner does it, even on holiday; N and M can help 🗣. ✅ **No individual admin accounts — one shared password** 🗣 (build later, §6). ✅ PayNow is confirmed in the **Aspire** account 🗣. 🔴 Exact Aspire screen. 🔴 NEW (6 Dec 2026): auto-approved orders are allocated before the bank is looked at and Bank Check is hidden — do you check them afterwards? See `sops/D1-confirm-paynow-payment.md`.
+17. ✅ The owner does it, even on holiday; N and M can help 🗣. ✅ **No individual admin accounts — one shared password** 🗣 (build later, §6). ✅ PayNow is confirmed in the **Aspire** account 🗣. 🗣 7 Dec 2026: Aspire → Transactions (🔴 columns). Auto-approved orders are checked by a daily bank/Stripe reconciliation 🗣 (🔴 who, how, mismatch steps). See `sops/D1-confirm-paynow-payment.md`.
 18. ✅ The owner tops up Anthropic credits 🗣. 🔴 When is the balance checked, and who does it if he is away?
 
 **E. Compliance & legal — ANSWERED 5 Dec 2026**

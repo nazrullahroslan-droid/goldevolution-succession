@@ -1,20 +1,20 @@
 # D1 — Confirm a PayNow payment (Aspire)
 
-**Status: DRAFT — 6 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
+**Status: DRAFT — 6 Dec 2026, owner's answers added 7 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
 
 | | |
 |---|---|
 | **Purpose** | Make sure no customer is given gold for a PayNow payment that has not actually arrived in the company's bank account. |
 | **Who does it** | The owner (today, even on holiday 🗣 5 Dec 2026) · backup: N or M — all three founders have bank access 🗣 5 Dec 2026 |
-| **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). 🔴 How often the owner actually does path B. |
+| **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). Path B: a **daily reconciliation** of the bank and Stripe amounts 🗣 7 Dec 2026 (🔴 who does it, and how — see end). |
 | **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). Passwords: kept in 🔴 (no password manager yet — see `SUCCESSION.md` §3.4). |
 | **Last tested / by** | Never tested by N or M. 🔴 |
 | **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
 
 > **🔴 Gaps in this SOP (need the owner):**
-> 1. The exact Aspire screen and which columns to read — not yet written down (§12 item 17).
-> 2. The code auto-approves some PayNow orders **before anyone looks at the bank** (see "How the system decides" below). `SUCCESSION.md` D1 says the owner confirms each PayNow payment in the bank before approving. These two are not the same thing. Which is what really happens today?
-> 3. The admin page that exists to check auto-approved orders against the bank (🏦 Bank Check) was **hidden on 22 Oct 2026 at the owner's request** ✅ (`admin-guide.html`, 6 Dec 2026). So today nothing in the portal reminds anyone to check them. Is the owner checking them another way?
+> 1. Aspire screen: **Transactions** 🗣 7 Dec 2026. 🔴 Still missing: which columns/filters (incoming only? date range?) and how a credit's reference looks.
+> 2. ✅ Resolved 7 Dec 2026: the owner checks Aspire **only for orders that need review** 🗣; auto-approved orders are covered by the **daily reconciliation** 🗣 (below).
+> 3. 🏦 Bank Check (the portal page that lists auto-approved orders to tick off) was **hidden on 22 Oct 2026** ✅. The daily reconciliation 🗣 replaces it today. 🔴 Is the reconciliation written down, and can N or M do it?
 
 ---
 
@@ -43,7 +43,7 @@ Where: Admin portal → Buy Orders → filter **🔔 Needs review — has proof*
 
 1. Open the order. Note: **customer name / GE number, order number (`GE-TXN-…`), total SGD, grams, time the order was created**.
 2. Open 🧾 Proof and look at the screenshot: recipient is Gold Evolution, amount, date, bank reference.
-3. **Open Aspire. Find the incoming credit.** 🔴 Exact screen. Match all of:
+3. **Open Aspire → Transactions** 🗣 7 Dec 2026. Find the incoming credit. 🔴 Columns/filters. Match all of:
    - **Amount** — exactly the order total, to the cent. Not "close".
    - **Date/time** — on or just after the order was created, and not before the receipt's date.
    - **Reference** — the credit's comment/reference normally carries the customer's order number `GE-TXN-…` or GE number ✅ (admin guide: helpful, not required). 🔴 Whether Aspire shows the payer's bank reference, so it can be compared with the screenshot's.
@@ -56,8 +56,8 @@ If the credit is **not there yet**, do not approve. PayNow is normally instant, 
 
 These are already allocated. The bank check afterwards is what protects the company.
 
-1. Each business day, list PayNow orders approved automatically (their note contains `ai_screen:auto_approved` ✅). 🔴 Where the owner sees this list now that Bank Check is hidden.
-2. In Aspire, find each credit as in Path A steps 3–4.
+1. The **daily reconciliation** of bank and Stripe amounts 🗣 7 Dec 2026 is the check for auto-approved orders (their note contains `ai_screen:auto_approved` ✅). 🔴 Write down exactly how it is done and who does it.
+2. Each auto-approved PayNow order must match one credit in Aspire, as in Path A steps 3–4. Card orders match Stripe payments.
 3. The portal has a statement-matching feature (Aspire CSV/Excel export, read in the browser, not uploaded ✅ `admin-guide.html`, 6 Dec 2026) — only available on the Bank Check page, which is hidden; **the owner can ask for it to be shown again** (a build task for the operations project).
 4. Any auto-approved order with **no matching credit** is urgent — same day. See below.
 
@@ -93,10 +93,10 @@ The safe rule is: **do not try to judge the picture — check the bank.** A pict
 
 ---
 
-## For the owner to answer (next time, a few at a time)
-1. **Today:** do you check Aspire for *every* PayNow order before it is approved, or only for the ones that come to you as "Needs review"? Do you check the auto-approved ones afterwards, and how often?
-2. What does Aspire show you — which screen, and which columns?
-3. Do you want 🏦 Bank Check shown again? (Build task, ops project.)
+## Still to answer (owner)
+1. The daily reconciliation: who does it, when, using what (portal figures vs. Aspire/Stripe statement, or the CSV export)? Can N or M do it?
+2. Aspire Transactions: which filter/columns do you use?
+3. A mismatch found in the reconciliation: what do you do today?
 
 ## Not legal advice. ⚖️ points for the LAWYER VISIT row
 - None added by this SOP.
