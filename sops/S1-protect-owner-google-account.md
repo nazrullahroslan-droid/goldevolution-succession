@@ -45,3 +45,6 @@
 - Never put the printed codes, password or phone number in the vault, a photo, an email or WhatsApp.
 - Never open the envelope for any reason except lock-out.
 - Never give anyone a code over the phone or chat, even if they say they are Google.
+
+## Addition, 7 Dec 2026 🗣 — GitHub recovery codes
+GitHub's 2-step is on (Google Authenticator on the owner's phone). Its recovery codes are printed and kept with N and M in sealed envelopes, like the Google codes (owner's decision). Same rules: never in the vault or on a computer; delete the downloaded file after printing; a used code means a new set and new envelopes. GitHub is the key to Supabase ✅/🗣.
