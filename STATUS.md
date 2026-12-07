@@ -1,4 +1,4 @@
-# Status — 6 Dec 2026 (updated)
+# Status — 7 Dec 2026 (end of day)
 
 ## Done
 - `SUCCESSION.md` rewritten from zero (5 Dec 2026), 12 parts; sections A–E of the open questions answered by the owner; review pass done; a "readiness check" (what N and M could do if the owner were unavailable tonight) added to section 2.
@@ -22,9 +22,15 @@
 
 - **Open security item (7 Dec 2026):** Facebook 2-step (text message) switched on 7 Dec 2026 🗣. GitHub 2-step on (Google Authenticator) 7 Dec 2026 🗣; its recovery codes' location still to record. Still to check: Netlify, Stripe and the other services.
 
-## Next (Claude + owner)
-- **Step 2 — SOPs.** First three: (a) ~~confirm a PayNow payment~~ drafted — still needs the owner's answers (Aspire screen; do auto-approved orders get checked afterwards?); (b) the monthly gold count — who goes, which portal figure to count against, what to do on a mismatch; (c) delivering a bar — steps from "paid" to "customer has it", ID check.
-- **Step 3 — builds (operations project):** pause-new-orders switch · one admin account per founder · encrypted off-site backup. Also pending there: chat-assistant prompt update for the new FAQ; `EDD_TEMPLATES_APPROVED` switch.
+## Where we stopped (7 Dec 2026) — pick up here
+**Finished today:** D1 (confirm a PayNow payment) FINAL · S1 (protect the owner's Google account) steps 1–8 done · Facebook 2-step on · GitHub 2-step on.
+**Next, in this order (one question at a time):**
+1. Owner: add the printed GitHub codes to the N and M envelopes; tell N and M face to face what the envelopes are for (S1 step 9).
+2. Login table (§3.4): still unknown — Telegram, Singpass, Aspire, CIMB, Indigo, Certis CISCO (how each signs in; 2-step on?). Next question to ask: how does the owner sign in to Telegram?
+3. SOP S2 — set up the vault: Bitwarden Families organisation with N and M, emergency access, store the logins (including Namecheap's password), then add N and M as members at each service.
+4. Then SOP M1 (monthly gold count): who goes, which portal figure, what on a mismatch.
+**Waiting for the owner's yes:** add "who owns the company's accounts that sit on the owner's personal Google account?" to the LAWYER VISIT row (operations repo; the earlier fraud-reporting point is on branch `claude/succession-lawyer-point`, not yet merged into `main`).
+**Builds (operations project):** pause-orders switch · one admin account per founder · encrypted off-site backup · compulsory remark in the daily cash count · optionally show 🏦 Bank Check again.
 
 ## Open questions still unanswered (see `SUCCESSION.md` §12)
 Spare-key arrangement · who may approve bank transfers alone · registered address and ACRA dates · insurance decision · the actual savings-gold purchase trigger · source of manual gold price · who holds the company Gmail's recovery · deputy for the Compliance Officer.
