@@ -8,7 +8,7 @@
 
 ## Owner action list (things only the owner can do, in this order)
 1. **Google account:** 2-step verification with a passkey or security key; print backup codes; set up Google Inactive Account Manager naming N and/or M.
-2. **Password manager** shared by the three founders, emergency access on; record the login method for each service (`SUCCESSION.md` §3.4).
+2. **Password manager** (Bitwarden account created 7 Dec 2026; the next steps are in the vault SOP once written) shared by the three founders, emergency access on; record the login method for each service (`SUCCESSION.md` §3.4).
 3. **Add N and M as owners/members** at Supabase, Netlify, GitHub, Stripe, Resend, Anthropic, Namecheap (where allowed).
 4. **Box keys:** give one of the two keys to N or M; ask Certis CISCO what it needs if a key is lost, and what its liability for the contents is.
 5. **Company billing:** decide whether the company (not the owner's personal card) should pay the providers; confirm Netlify Pro fee, the S$275.29 reimbursement, WAPI Sender cancellation (renews 11 Dec).

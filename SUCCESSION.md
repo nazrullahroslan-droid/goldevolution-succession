@@ -93,7 +93,7 @@ Do these **in order**. Do not delete anything. Do not make promises to customers
 
 ## 3.1 The keys 🔴
 
-**Status (owner, 5 Dec 2026 🗣): no password manager has been set up yet.** So today **nobody except the owner can log in to the cloud services.**
+**Status (owner, 7 Dec 2026 🗣): a Bitwarden account has just been created (the owner's own). Nothing is stored in it yet; N and M are not members; 2-step verification, backup codes and Google Inactive Account Manager are not done yet.** The owner pays the plan with his own card and claims it monthly from the company account 🗣 (7 Dec 2026). So today **nobody except the owner can log in to the cloud services.**
 
 > **Every cloud service was set up with "Sign in with Google" 🗣 (owner, 5 Dec 2026).** So there are **no separate passwords** at those services — **the owner's Google account IS the key to the whole business.**
 > If that one account is lost, locked or its owner unavailable, a successor is locked out of the domain, hosting, database, code and email-sending at once.
@@ -428,7 +428,7 @@ An AI-written runbook cannot give legal advice. A successor **must** involve the
 4. ✅ **No will yet.** ⚖️ lawyer visit.
 
 **B. Keys & bills — ANSWERED 5 Dec 2026 (actions remain)**
-5. ✅ **No password manager yet.** 🔴 Set one up (§3.1): shared by the three founders, emergency access on.
+5. ✅ **Bitwarden account created 7 Dec 2026 🗣** (owner's own; not yet shared; nothing stored). Paid with the owner's card, claimed monthly from the company 🗣. 🔴 Still: a shared organization with N and M, emergency access on, then the logins stored (§3.1).
 6. ✅ Who pays / when due: from the owner's bills sheet (§3.3). ✅ The five extra services (WhatsApp Cloud API, Telegram, Turnstile, Singpass, fal.ai) are free 🗣. 🔴 Still: Netlify Pro fee; whether S$275.29 was reimbursed; **decide whether the company, not the owner personally, should hold the card.**
 7. ✅ **Every service uses "Sign in with Google" 🗣** → the owner's Google account is the single key. 🔴 Actions: (a) turn on Google 2-step verification with a passkey / security key and print the backup codes; (b) set up Google **Inactive Account Manager** naming N and/or M; (c) add N and M as **owner / member** at Supabase, Netlify, GitHub, Stripe, Resend, Anthropic, Namecheap (where the service allows it); (d) record how to recover the Google account if the phone is lost.
 
