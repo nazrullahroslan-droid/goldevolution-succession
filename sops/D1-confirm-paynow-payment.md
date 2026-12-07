@@ -8,11 +8,11 @@
 | **Who does it** | The owner (today, even on holiday 🗣 5 Dec 2026) · backup: N or M — all three founders have bank access 🗣 5 Dec 2026 |
 | **How often / trigger** | Every PayNow order that needs manual approval (path A) and a bank check of the orders the system approved by itself (path B). Path B: a **daily reconciliation** of the bank and Stripe amounts 🗣 7 Dec 2026 (the owner, by the balance check below). |
 | **Access needed** | Admin portal (one login shared by the three founders 🗣 5 Dec 2026 — see "Never") · the company's Aspire account (each founder has their own bank access 🗣). Passwords: kept in 🔴 (no password manager yet — see `SUCCESSION.md` §3.4). |
-| **Last tested / by** | Never tested by N or M. 🔴 |
+| **Last tested / by** | **Not yet.** N and M have never done the daily count 🗣 7 Dec 2026. A practice run, owner watching, is on the owner action list (`STATUS.md`). |
 | **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
 
 > **🔴 Gaps in this SOP (need the owner):**
-> 1. Aspire screen: **Transactions** 🗣 7 Dec 2026. 🔴 Still missing: which columns/filters (incoming only? date range?) and how a credit's reference looks.
+> 1. ✅ Aspire screen: **Transactions** — items and amounts only, no columns 🗣 7 Dec 2026.
 > 2. ✅ Resolved 7 Dec 2026: the owner checks Aspire **only for orders that need review** 🗣; auto-approved orders are covered by the **daily reconciliation** 🗣 (below).
 > 3. 🏦 Bank Check (the portal page that lists auto-approved orders to tick off) was **hidden on 22 Oct 2026** ✅. The daily balance check (Path B) is what is used instead 🗣. ⚠️ It compares **totals**, not orders — see the limit noted there.
 
@@ -35,7 +35,7 @@ Anything else goes to **manual review**, and the admin is emailed. A wrong recip
 ## Before you start
 - You are in the admin portal and can open the order's 🧾 Proof (the screenshot).
 - You can open the company's Aspire account (web or app) and see **incoming** credits.
-- 🔴 Which Aspire account receives PayNow (the company PayNow ID is on the company's UEN; do not copy it into notes).
+- PayNow normally arrives in **Aspire** ✅ (`admin-guide.html`: "PayNow … assumed to be Aspire"). A customer who typed the company UEN by hand paid into **CIMB** ✅ — check CIMB too if nothing is found in Aspire.
 
 ## Path A — an order waiting for manual approval
 
@@ -43,7 +43,7 @@ Where: Admin portal → Buy Orders → filter **🔔 Needs review — has proof*
 
 1. Open the order. Note: **customer name / GE number, order number (`GE-TXN-…`), total SGD, grams, time the order was created**.
 2. Open 🧾 Proof and look at the screenshot: recipient is Gold Evolution, amount, date, bank reference.
-3. **Open Aspire → Transactions** 🗣 7 Dec 2026. Find the incoming credit. 🔴 Columns/filters. Match all of:
+3. **Open Aspire → Transactions** 🗣 7 Dec 2026. The screen has **no columns**: each line is just the transaction item and its amount 🗣 7 Dec 2026. Find the incoming credit. Match:
    - **Amount** — exactly the order total, to the cent. Not "close".
    - **Date/time** — on or just after the order was created, and not before the receipt's date.
    - **Reference** — the credit's comment/reference normally carries the customer's order number `GE-TXN-…` or GE number ✅ (admin guide: helpful, not required). 🔴 Whether Aspire shows the payer's bank reference, so it can be compared with the screenshot's.
@@ -56,11 +56,11 @@ If the credit is **not there yet**, do not approve. PayNow is normally instant, 
 
 These are already allocated. The bank check afterwards is what protects the company.
 
-1. **Who:** the owner does it himself 🗣 7 Dec 2026; **N or M can also do it** 🗣 7 Dec 2026 (they need the shared admin login and their own bank access — 🔴 not yet practised by them).
+1. **Who:** the owner does it himself 🗣 7 Dec 2026; **N or M can also do it** 🗣 7 Dec 2026 (they need the shared admin login and their own bank access; they have **never done it yet** 🗣 7 Dec 2026).
 2. **What:** at the end of the day, compare the **exact amount** of the portal's estimate with the real balance 🗣 7 Dec 2026. In the portal this is Daily Pricing → **💸 Cash Reserve for Payouts** ✅ (`admin-guide.html`, `admin` 4064684, 6 Dec 2026): the portal works out an estimate per account (last counted balance + completed PayNow orders and other income − sell-backs, paid withdrawals and recorded expenses). Type what the **Aspire and CIMB apps show now, and Stripe's balance**, then **Save Count**. The boxes show the difference from the estimate as you type.
-3. **If the figures differ:** find out what caused the difference and write it in the **Reason for the difference** box for that account 🗣 7 Dec 2026 (box appears under the account; optional in the portal, **required by this SOP**). A reason can be added later with "+ add reason" ✅. Each count is saved with its reason under *Recent counts* and in the Admin Log ✅.
+3. **If the figures differ:** find out what caused the difference and write it in the **Reason for the difference** box for that account 🗣 7 Dec 2026 (box appears under the account; **the owner's rule: a difference must never be left without a remark** 🗣 7 Dec 2026. ⚠️ The portal does **not** enforce this — the box is optional there ✅ (`admin-guide.html`). Build task for the operations project: make the remark compulsory when a figure differs; see `STATUS.md`). A reason can be added later with "+ add reason" ✅. Each count is saved with its reason under *Recent counts* and in the Admin Log ✅.
 4. Examples of causes the portal itself lists ✅: a customer who typed the company UEN by hand paid into **CIMB**, not Aspire (change that order to *Received in CIMB* under *Movements since the last count*); an expense or payout paid from CIMB; something a director paid personally; a Stripe payout destination not chosen yet.
-5. A difference you **cannot explain** is urgent the same day: look at the orders approved by the system that day (note contains `ai_screen:auto_approved` ✅) and match each one to a credit in Aspire → Transactions (Path A steps 3–4). 🔴 What to do if still unexplained (who to tell; M as Compliance Officer?).
+5. **Finding the cause:** a difference is not left unexplained 🗣 7 Dec 2026. If the cause is not obvious, match each order the system approved that day (note contains `ai_screen:auto_approved` ✅) to a credit in Aspire → Transactions (Path A steps 3–4), then write what you found in the remark.
 
 > ⚠️ **Limit of this check (✅ from the admin guide, 6 Dec 2026):** the estimate is *"worked out from our own records, not from the bank"* and has no bank feed. It shows that the **total** is wrong, not **which order** is missing. Two errors can cancel out. It is a good daily alarm, not a per-order proof. Stripe is not estimated (read from Stripe directly).
 
@@ -85,7 +85,6 @@ The safe rule is: **do not try to judge the picture — check the bank.** A pict
 - the amount, recipient or reference looks different in font/alignment from the rest;
 - the date is old, in the future, or before the order existed (the system already rejects these);
 - the reference is one already used on another order (the system rejects this);
-- the screenshot shows "scheduled", "pending" or "submitted" rather than a completed transfer. 🔴 (owner to confirm which words banks show).
 
 ## Never
 - Never approve because the screenshot "looks right". **Only a credit in Aspire counts.**

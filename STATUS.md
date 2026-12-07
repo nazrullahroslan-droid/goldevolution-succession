@@ -15,6 +15,9 @@
 6. **Compliance:** tell Claude what M decided on the S$20,000 point; say when to switch on the approved EDD wording (`EDD_TEMPLATES_APPROVED`).
 7. **Lawyer visit:** founders' agreement, wills / how shares pass, authority to act, insurance, bank / box authority (list in `SUCCESSION.md` §10 and the ops repo `OPEN-ITEMS.md`).
 
+- **Build task (ops project):** make the "Reason for the difference" box compulsory in the daily cash count when a figure differs (owner's rule 7 Dec 2026; portal makes it optional today).
+- **Owner action:** practice run — N and M each do the daily count once with the owner watching (D1 "Last tested").
+
 ## Next (Claude + owner)
 - **Step 2 — SOPs.** First three: (a) ~~confirm a PayNow payment~~ drafted — still needs the owner's answers (Aspire screen; do auto-approved orders get checked afterwards?); (b) the monthly gold count — who goes, which portal figure to count against, what to do on a mismatch; (c) delivering a bar — steps from "paid" to "customer has it", ID check.
 - **Step 3 — builds (operations project):** pause-new-orders switch · one admin account per founder · encrypted off-site backup. Also pending there: chat-assistant prompt update for the new FAQ; `EDD_TEMPLATES_APPROVED` switch.
