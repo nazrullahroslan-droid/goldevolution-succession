@@ -263,6 +263,12 @@ procedure per row — *purpose, who, how often, steps, "done" looks like, what i
 | M7 | Check the nightly backup ran (§8.3) | 🔴 |
 | M8 | Accounting / bookkeeping, month-end | 🔴 |
 
+## One-time set-up
+
+| # | Procedure | Where it is written | Status |
+|---|---|---|---|
+| S1 | Protect the owner's Google account (2-step, passkey, backup codes with N and M, Inactive Account Manager) | `sops/S1-protect-owner-google-account.md` | ✅ written 7 Dec 2026; 🔴 not yet carried out |
+
 ## Yearly / occasional
 
 | # | Procedure | Status |
