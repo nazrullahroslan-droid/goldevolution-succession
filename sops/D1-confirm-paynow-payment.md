@@ -1,6 +1,6 @@
 # D1 — Confirm a PayNow payment (Aspire)
 
-**Status: DRAFT — 6 Dec 2026, owner's answers added 7 and 8 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
+**Status: DRAFT — 6 Dec 2026, owner's answers added 7 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
 
 | | |
 |---|---|
@@ -56,9 +56,9 @@ If the credit is **not there yet**, do not approve. PayNow is normally instant, 
 
 These are already allocated. The bank check afterwards is what protects the company.
 
-1. **Who:** the owner does it himself 🗣 8 Dec 2026; **N or M can also do it** 🗣 8 Dec 2026 (they need the shared admin login and their own bank access — 🔴 not yet practised by them).
-2. **What:** at the end of the day, compare the **exact amount** of the portal's estimate with the real balance 🗣 8 Dec 2026. In the portal this is Daily Pricing → **💸 Cash Reserve for Payouts** ✅ (`admin-guide.html`, `admin` 4064684, 6 Dec 2026): the portal works out an estimate per account (last counted balance + completed PayNow orders and other income − sell-backs, paid withdrawals and recorded expenses). Type what the **Aspire and CIMB apps show now, and Stripe's balance**, then **Save Count**. The boxes show the difference from the estimate as you type.
-3. **If the figures differ:** find out what caused the difference and write it in the **Reason for the difference** box for that account 🗣 8 Dec 2026 (box appears under the account; optional in the portal, **required by this SOP**). A reason can be added later with "+ add reason" ✅. Each count is saved with its reason under *Recent counts* and in the Admin Log ✅.
+1. **Who:** the owner does it himself 🗣 7 Dec 2026; **N or M can also do it** 🗣 7 Dec 2026 (they need the shared admin login and their own bank access — 🔴 not yet practised by them).
+2. **What:** at the end of the day, compare the **exact amount** of the portal's estimate with the real balance 🗣 7 Dec 2026. In the portal this is Daily Pricing → **💸 Cash Reserve for Payouts** ✅ (`admin-guide.html`, `admin` 4064684, 6 Dec 2026): the portal works out an estimate per account (last counted balance + completed PayNow orders and other income − sell-backs, paid withdrawals and recorded expenses). Type what the **Aspire and CIMB apps show now, and Stripe's balance**, then **Save Count**. The boxes show the difference from the estimate as you type.
+3. **If the figures differ:** find out what caused the difference and write it in the **Reason for the difference** box for that account 🗣 7 Dec 2026 (box appears under the account; optional in the portal, **required by this SOP**). A reason can be added later with "+ add reason" ✅. Each count is saved with its reason under *Recent counts* and in the Admin Log ✅.
 4. Examples of causes the portal itself lists ✅: a customer who typed the company UEN by hand paid into **CIMB**, not Aspire (change that order to *Received in CIMB* under *Movements since the last count*); an expense or payout paid from CIMB; something a director paid personally; a Stripe payout destination not chosen yet.
 5. A difference you **cannot explain** is urgent the same day: look at the orders approved by the system that day (note contains `ai_screen:auto_approved` ✅) and match each one to a credit in Aspire → Transactions (Path A steps 3–4). 🔴 What to do if still unexplained (who to tell; M as Compliance Officer?).
 
