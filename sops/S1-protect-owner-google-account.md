@@ -1,6 +1,6 @@
 # S1 — Protect the owner's Google account (one-time set-up)
 
-**Status: FINAL (content) — 7 Dec 2026. Steps 1–7 done by the owner on 7 Dec 2026 🗣 (his word; not checked by Claude). Steps 8 (test) and 9 (tell N and M) still to do. Extra, owner's own addition: N and M are also added as Google *recovery contacts* 🗣.**
+**Status: FINAL (content) — 7 Dec 2026. Steps 1–7 done by the owner on 7 Dec 2026 🗣 (his word; not checked by Claude). Step 8 (passkey test) passed 7 Dec 2026 🗣. Step 9 (tell N and M) still to do. Extra, owner's own addition: N and M are also added as Google *recovery contacts* 🗣.**
 
 | | |
 |---|---|
@@ -8,7 +8,7 @@
 | **Who does it** | The owner, on his own phone and computer · N and M each receive a sealed envelope (step 5) |
 | **How often / trigger** | Once, now. Then: after any use of a backup code (step 5), and every 6 months (SUCCESSION Y2) |
 | **Access needed** | The owner's personal Google account · his phone · a printer |
-| **Last tested / by** | Not yet |
+| **Last tested / by** | Passkey test: owner, 7 Dec 2026 🗣. Backup codes never tested (by design). |
 | **Facts it relies on** | Owner, 7 Dec 2026: no keys bought, nothing done yet; backup codes on paper, a sealed envelope each for N and M; N and M both named in Inactive Account Manager, receive **everything**, after **3 months** (Google's minimum, checked by the owner on the Google page); phone number is long-term; the recovery email is another Google account of the owner. Google Help pages (read 7 Dec 2026): [backup codes](https://support.google.com/accounts/answer/1187538), [Inactive Account Manager](https://support.google.com/accounts/answer/3036546), [connections list](https://support.google.com/accounts/answer/13533235). Menu names can change: follow the screen, not this wording. |
 
 ## Before you start
@@ -24,7 +24,7 @@
 5. ☑ (owner, 7 Dec 2026 🗣) **Two sealed envelopes**, each holding one printed copy, labelled "Gold Evolution — Google account backup codes. Emergency only." Give **one to N and one to M** 🗣 7 Dec 2026. Each code works once ✅. When any code is used, make a **new set** (step 4) and replace **both** envelopes.
 6. ☑ (owner, 7 Dec 2026 🗣) **Inactive Account Manager** (myaccount.google.com/inactive): timeout **3 months** (shortest Google offers 🗣); contacts **N and M**; share **everything** 🗣 7 Dec 2026; write a short message to them (plain, true: that this is the owner's account and they are named as trusted contacts). Each contact has to verify with a phone number before downloading ✅ (Google Help), so Google may ask for their phone numbers: follow the screen.
 7. ☑ (owner, 7 Dec 2026 🗣) **List the services that use this account:** myaccount.google.com/connections → copy the list of services into the vault later, and fill the Google row of `SUCCESSION.md` §3.4 (service names only).
-8. ☐ **Test:** on another browser (private window), sign in with the passkey. Do **not** test a backup code (it is used up).
+8. ☑ (owner, 7 Dec 2026 🗣: worked) **Test:** on another browser (private window), sign in with the passkey. Do **not** test a backup code (it is used up).
 9. ☐ Tell N and M, face to face, what the envelope is for and that it must be kept sealed and safe.
 
 ## "Done" looks like

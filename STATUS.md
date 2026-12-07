@@ -7,7 +7,7 @@
 - **SOP D1 (confirm a PayNow payment) FINAL, 7 Dec 2026** → `sops/D1-confirm-paynow-payment.md`. Only outstanding item: N and M practice run. Rules settled: top-up if short, refund excess, review orders within 1 hour, owner decides on suspected fakes and informs N and M. The suspected-fraud reporting question was added to the LAWYER VISIT row in the operations repo on branch `claude/succession-lawyer-point` (commit pushed; **needs merging into `main` of the operations repo** — owner or the operations project).
 
 ## Owner action list (things only the owner can do, in this order)
-1. **Google account:** ✅ 2-step, passkey, recovery details, printed codes, envelopes, Inactive Account Manager done 7 Dec 2026 (owner's word). Still: test the passkey (S1 step 8) and tell N and M (step 9).
+1. **Google account:** ✅ 2-step, passkey, recovery details, printed codes, envelopes, Inactive Account Manager done 7 Dec 2026 (owner's word). Passkey test passed 7 Dec 2026. Still: tell N and M (S1 step 9).
 2. **Password manager** (Bitwarden account created 7 Dec 2026; the next steps are in the vault SOP once written) shared by the three founders, emergency access on; record the login method for each service (`SUCCESSION.md` §3.4).
 3. **Add N and M as owners/members** at Supabase, Netlify, GitHub, Stripe, Resend, Anthropic, Namecheap (where allowed).
 4. **Box keys:** give one of the two keys to N or M; ask Certis CISCO what it needs if a key is lost, and what its liability for the contents is.
