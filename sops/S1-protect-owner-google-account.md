@@ -1,6 +1,6 @@
 # S1 — Protect the owner's Google account (one-time set-up)
 
-**Status: FINAL (content) — 7 Dec 2026. Every choice below was made by the owner (🗣). Not yet carried out: tick the boxes as each step is done.**
+**Status: FINAL (content) — 7 Dec 2026. Steps 1–7 done by the owner on 7 Dec 2026 🗣 (his word; not checked by Claude). Steps 8 (test) and 9 (tell N and M) still to do. Extra, owner's own addition: N and M are also added as Google *recovery contacts* 🗣.**
 
 | | |
 |---|---|
@@ -17,13 +17,13 @@
 - Do **not** write any code, password or phone number into this file, chat or email.
 
 ## Steps
-1. ☐ **Turn on 2-Step Verification** (Security → 2-Step Verification).
-2. ☐ **Add a passkey on your phone** (Security → Passkeys): it signs you in with fingerprint, face or screen lock. No physical security key 🗣 7 Dec 2026.
-3. ☐ **Check recovery details** (Security): the recovery **phone** is the long-term number 🗣; the recovery **email** is your other Google account 🗣. Check both still work.
-4. ☐ **Make the backup codes** (Security → 2-Step Verification → Backup codes): get a set of 10. **Creating a new set cancels the old one** ✅ (Google Help). Print the page **twice**. Do not save the codes in Bitwarden or on a computer: the vault must not depend on the account it protects.
-5. ☐ **Two sealed envelopes**, each holding one printed copy, labelled "Gold Evolution — Google account backup codes. Emergency only." Give **one to N and one to M** 🗣 7 Dec 2026. Each code works once ✅. When any code is used, make a **new set** (step 4) and replace **both** envelopes.
-6. ☐ **Inactive Account Manager** (myaccount.google.com/inactive): timeout **3 months** (shortest Google offers 🗣); contacts **N and M**; share **everything** 🗣 7 Dec 2026; write a short message to them (plain, true: that this is the owner's account and they are named as trusted contacts). Each contact has to verify with a phone number before downloading ✅ (Google Help), so Google may ask for their phone numbers: follow the screen.
-7. ☐ **List the services that use this account:** myaccount.google.com/connections → copy the list of services into the vault later, and fill the Google row of `SUCCESSION.md` §3.4 (service names only).
+1. ☑ (owner, 7 Dec 2026 🗣) **Turn on 2-Step Verification** (Security → 2-Step Verification).
+2. ☑ (owner, 7 Dec 2026 🗣) **Add a passkey on your phone** (Security → Passkeys): it signs you in with fingerprint, face or screen lock. No physical security key 🗣 7 Dec 2026.
+3. ☑ (owner, 7 Dec 2026 🗣) **Check recovery details** (Security): the recovery **phone** is the long-term number 🗣; the recovery **email** is your other Google account 🗣. Check both still work.
+4. ☑ (owner, 7 Dec 2026 🗣) **Make the backup codes** (Security → 2-Step Verification → Backup codes): get a set of 10. **Creating a new set cancels the old one** ✅ (Google Help). Print the page **twice**. Do not save the codes in Bitwarden or on a computer: the vault must not depend on the account it protects.
+5. ☑ (owner, 7 Dec 2026 🗣) **Two sealed envelopes**, each holding one printed copy, labelled "Gold Evolution — Google account backup codes. Emergency only." Give **one to N and one to M** 🗣 7 Dec 2026. Each code works once ✅. When any code is used, make a **new set** (step 4) and replace **both** envelopes.
+6. ☑ (owner, 7 Dec 2026 🗣) **Inactive Account Manager** (myaccount.google.com/inactive): timeout **3 months** (shortest Google offers 🗣); contacts **N and M**; share **everything** 🗣 7 Dec 2026; write a short message to them (plain, true: that this is the owner's account and they are named as trusted contacts). Each contact has to verify with a phone number before downloading ✅ (Google Help), so Google may ask for their phone numbers: follow the screen.
+7. ☑ (owner, 7 Dec 2026 🗣) **List the services that use this account:** myaccount.google.com/connections → copy the list of services into the vault later, and fill the Google row of `SUCCESSION.md` §3.4 (service names only).
 8. ☐ **Test:** on another browser (private window), sign in with the passkey. Do **not** test a backup code (it is used up).
 9. ☐ Tell N and M, face to face, what the envelope is for and that it must be kept sealed and safe.
 
