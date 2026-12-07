@@ -165,7 +165,7 @@ What must exist before this section can be trusted (details and order in §12 B)
 > **Correction to the owner's sheet.** The sheet says the Anthropic API "does not run on the live site at runtime". The code says it does: `screen-payment-proof`, `chat`, `read-bank-screenshots`, `read-bar-prices`,
 > `accounting-agent`, `admin-ask`, `marketing-agent`, `generate-article` and `generate-carousel` all read `ANTHROPIC_API_KEY`, and the 27–29 Nov outage came from empty credits. Treat it as a **live dependency**.
 >
-> **GoldAPI risk (code, not on the sheet):** the price job runs 3× a day on weekdays (≈ 65 calls a month) and the Stripe webhook also calls GoldAPI directly, so the free 100-call cap is reachable (it already was, twice).
+> **GoldAPI risk (code, not on the sheet):** from 7 Dec 2026 the price job runs **4× a day** (06:00 Mon–Sat; 11:00, 17:00, 23:00 Mon–Fri SGT ≈ 92 calls a month). Until 6 Dec the Stripe webhook also called GoldAPI on every monthly-plan charge (31 in Nov 2026), which already put the free 100-call cap within reach (hit in May and July); **it now reads the stored price instead (✅ code, needs the `stripe-webhook` function redeployed)**. Each admin "refresh now" press still costs one request, so the margin is thin — upgrade the plan if it gets tight.
 > If the cap is hit the price feed can stop — which is a customer-money risk (§7.3). Moving to a paid plan, or reducing calls, is a decision for the owner.
 
 **Still to confirm (from the sheet):** Netlify's Pro fee · whether the S$275.29 has been reimbursed · whether the WAPI Sender cancellation went through before 11 Dec · whether to leave the GoldAPI free plan.
@@ -217,7 +217,7 @@ The box is **counted against the records every month** 🗣. **Two of the three 
 - **Savings gold:** the **three founders decide together**; it is bought through Indigo and paid from the company bank account 🗣. **When to buy depends on the inventory level** 🗣 (owner, 5 Dec 2026). 🔴 For the SOP, write the actual rule: the level (in grams of headroom or Gold Backing ratio) at which you buy, and how many grams.
 - **Physical bars are pre-orders:** no finished-bar stock is held 🗣. When a customer pays, the order goes to Indigo immediately; the admin marks it
   **Procured** (Buy Orders → Procurement Queue → Mark Procured), then it is delivered or collected.
-- **Pricing drift risk ✅ (code):** bar prices are recalculated at each spot update (09:00, 13:00, 17:00 SGT on weekdays) from a stored **supplier-premium %** per bar.
+- **Pricing drift risk ✅ (code):** bar prices are recalculated at each spot update (06:00 Mon–Sat; 11:00, 17:00, 23:00 Mon–Fri SGT, from 7 Dec 2026) from a stored **supplier-premium %** per bar.
   **The system does not read Indigo's price list**, so someone must keep each bar's premium % in step with Indigo's list, or the margin drifts.
   The owner says it has not been checked regularly 🗣. **Recommended:** check it at each monthly count.
 
@@ -313,7 +313,7 @@ Every screenshot goes to manual review and the order note says `ai_screen:FAIL(n
 Top up credits; the existing orders still need manual approval. Do not approve without confirming the money in the bank.
 
 ## 7.3 Prices are stale or wrong
-`refresh-gold-price` runs from the schedule (09:00, 13:00, 17:00 SGT on weekdays) and uses GoldAPI.io. If prices stop moving, check the API key and quota (the free 100-call cap was hit in May and July 2026, §3.3).
+`refresh-gold-price` runs from two schedules in Supabase (jobs `refresh-gold-price` and `refresh-gold-price-0600`: 06:00 Mon–Sat; 11:00, 17:00, 23:00 Mon–Fri SGT, from 7 Dec 2026) and uses GoldAPI.io. If prices stop moving, check the API key and quota (the free 100-call cap was hit in May and July 2026, §3.3).
 **If the feed is down, the owner sets the price by hand** 🗣 in the admin portal's **Daily Pricing** console ✅ (Buy and Sell prices; "Revert" returns to the previous set).
 Rules: set prices from a trusted live source, never leave a stale price on, and tell the other two founders when you override. 🔴 Which source do you use for a manual price, who may set it, and is a second person required to approve?
 
