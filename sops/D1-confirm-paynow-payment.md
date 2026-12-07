@@ -1,6 +1,6 @@
 # D1 — Confirm a PayNow payment (Aspire)
 
-**Status: DRAFT — 6 Dec 2026, owner's answers added 7 Dec 2026. Not yet tested by anyone but the owner. Contains 🔴 gaps (see the box below). Do not treat the 🔴 steps as final.**
+**Status: written 6–7 Dec 2026 from the code and the owner's answers. Waiting for the owner's confirmation of the three points marked 🔴. N and M have not yet practised it.**
 
 | | |
 |---|---|
@@ -11,10 +11,8 @@
 | **Last tested / by** | **Not yet.** N and M have never done the daily count 🗣 7 Dec 2026. A practice run, owner watching, is on the owner action list (`STATUS.md`). |
 | **Facts it relies on** | `admin-guide.html` (branch `admin`, commit `4064684`, read 6 Dec 2026) · `supabase/functions/screen-payment-proof/index.ts` and `CLAUDE.md` (`main`, commit `1cbc5d1`, read 6 Dec 2026) · owner, 5 Dec 2026: PayNow is confirmed in Aspire. |
 
-> **🔴 Gaps in this SOP (need the owner):**
-> 1. ✅ Aspire screen: **Transactions** — items and amounts only, no columns 🗣 7 Dec 2026.
-> 2. ✅ Resolved 7 Dec 2026: the owner checks Aspire **only for orders that need review** 🗣; auto-approved orders are covered by the **daily reconciliation** 🗣 (below).
-> 3. 🏦 Bank Check (the portal page that lists auto-approved orders to tick off) was **hidden on 22 Oct 2026** ✅. The daily balance check (Path B) is what is used instead 🗣. ⚠️ It compares **totals**, not orders — see the limit noted there.
+> **Facts settled 7 Dec 2026 🗣:** the owner checks Aspire only for orders needing review; the daily balance check covers the rest; Aspire → Transactions shows item and amount only; a difference always gets a remark; N and M have never done the daily count.
+> 🏦 Bank Check (portal page, per-order tick-off) has been hidden since 22 Oct 2026 ✅; the daily balance check is used instead, and it compares **totals**, not orders (see Path B).
 
 ---
 
@@ -43,12 +41,13 @@ Where: Admin portal → Buy Orders → filter **🔔 Needs review — has proof*
 
 1. Open the order. Note: **customer name / GE number, order number (`GE-TXN-…`), total SGD, grams, time the order was created**.
 2. Open 🧾 Proof and look at the screenshot: recipient is Gold Evolution, amount, date, bank reference.
-3. **Open Aspire → Transactions** 🗣 7 Dec 2026. The screen has **no columns**: each line is just the transaction item and its amount 🗣 7 Dec 2026. Find the incoming credit. Match:
-   - **Amount** — exactly the order total, to the cent. Not "close".
-   - **Date/time** — on or just after the order was created, and not before the receipt's date.
-   - **Reference** — the credit's comment/reference normally carries the customer's order number `GE-TXN-…` or GE number ✅ (admin guide: helpful, not required). 🔴 Whether Aspire shows the payer's bank reference, so it can be compared with the screenshot's.
+3. **Open Aspire → Transactions → Past** 🗣 7 Dec 2026. Each line is just the item and the amount (no columns); lines are grouped under a **day heading** (e.g. "Sun, 06 Dec 2026") and **no time is shown** (owner's screenshot, 7 Dec 2026). A PayNow credit looks like **`Paynow - GE-TXN-001669`  `+ SGD 50.00`** ✅. Use the search box at the top. Match:
+   - **Order number** — the item text carries the order number. It must be the **same number** as the order (`GE-TXN-001669`).
+   - **Amount** — exactly the order total, to the cent, with a **+** (money in). Not "close".
+   - **Day** — the day heading is the order's day, or the day after.
+   - The order number appears in the item because the app's PayNow QR carries it ✅ (checked by the owner in the DBS and OCBC apps, 16 Oct 2026; other banks not tested ✅ ops `CLAUDE.md`). If no item carries the order number: do **not** approve on amount alone — see the table below.
 4. **Make sure this one credit has not already been used for a different order** — search the portal for the same amount and the same reference. One credit pays one order.
-5. Only if amount, date and reference all match a real credit: click ✅ **Confirm**, choose the bar (the first one offered is the one the system would pick), click **Confirm & Allocate**. ✅ The admin guide says: *never confirm before the payment appears in your bank account — it creates a gold liability with no revenue.*
+5. Only if order number, amount and day all match a real credit: click ✅ **Confirm**, choose the bar (the first one offered is the one the system would pick), click **Confirm & Allocate**. ✅ The admin guide says: *never confirm before the payment appears in your bank account — it creates a gold liability with no revenue.*
 
 If the credit is **not there yet**, do not approve. PayNow is normally instant, so a missing credit after a few minutes is a warning sign, not a delay. See "If it goes wrong".
 
@@ -66,7 +65,7 @@ These are already allocated. The bank check afterwards is what protects the comp
 
 ## "Done" looks like
 - Every PayNow order shown as completed has a matching credit in Aspire (same amount, same date, one order per credit).
-- No order waiting in "Needs review — has proof" for longer than the founders agreed. 🔴 Target time.
+- No order waits in "Needs review — has proof" for more than **1 hour** 🗣 7 Dec 2026.
 
 ## If it goes wrong
 
@@ -74,11 +73,13 @@ These are already allocated. The bank check afterwards is what protects the comp
 |---|---|---|
 | Credit not in Aspire; order still pending | Do **not** approve. Contact the customer neutrally: "We have not yet seen your payment in our account; please send us the bank's payment confirmation." Do not accuse. Wait; check again later. | Owner or N/M |
 | Auto-approved order, no matching credit | Treat as urgent. Do not approve that customer's sell-back (✅ admin guide). Contact the customer neutrally and ask for the bank's own confirmation. If still unpaid: ⊘ **Void** the transaction (reverses the allocation for a savings purchase ✅; for a physical bar, stock must be corrected by hand ✅). Void keeps the record. | Owner · tell M (Compliance Officer) |
-| Credit found but amount is different | Do not approve the order as is. 🔴 Policy: refund difference / ask top-up / reject? Owner to decide; do not improvise. | Owner |
+| Credit found but **less** than the order total | **Ask the customer to top up, then approve the order** 🗣 7 Dec 2026. Neutral wording only: "We received S$X of the S$Y; please send the remaining S$Z." 🔴 Confirm: approve when the credits quoting that order number add up to the total? | Owner or N/M |
+| Credit found but **more** than the order total | 🔴 Not covered by the owner's rule yet. Do not approve until the owner decides. | Owner |
+| No Aspire item carries the order number | Do not approve on the amount alone. Also check CIMB (a customer who typed the UEN by hand pays there ✅). If still nothing: ask the customer for the bank's own payment confirmation, neutrally. 🔴 Owner to confirm. | Owner or N/M |
 | Same screenshot or same bank reference used twice | The system rejects this itself; if you see it on two orders, hold both and look at Aspire. | Owner |
 | Customer paid but the order was failed (no proof within 3 h) | The admin can ↩ **Reinstate** a failed PayNow buy order after matching the credit ✅. Note: the hourly sweep must be on the version that skips reinstated orders ✅ (ops `CLAUDE.md`). | Owner |
 | Many orders going to manual review at once | Possibly the AI service has run out of credit (Anthropic top-up, owner 🗣). See D2. | Owner → D2 |
-| Suspected fake / edited receipt | Hold the order. Keep the screenshot (do not delete it). Tell M (Compliance Officer). 🔴 Whether and how to report suspected fraud is not yet written down; ask M. | M |
+| Suspected fake / edited receipt | Hold the order. Keep the screenshot (do not delete it). **The owner decides; no need to wait for M** 🗣 7 Dec 2026, but **the owner must keep N and M informed** 🗣 7 Dec 2026. Whether suspected fraud must be reported, and to whom: ⚖️ see below. | Owner → inform N and M |
 
 ## How to spot a fake screenshot
 The safe rule is: **do not try to judge the picture — check the bank.** A picture can be edited. Signs worth a second look, but none is proof either way:
@@ -95,10 +96,5 @@ The safe rule is: **do not try to judge the picture — check the bank.** A pict
 
 ---
 
-## Still to answer (owner)
-1. Aspire → Transactions: which filter or columns do you use when you check a review order?
-2. Unexplained difference at the daily count: who do you tell, and after how long?
-3. Has N or M ever done the daily count? (A practice run, with you watching, would let us mark this SOP tested.)
-
 ## Not legal advice. ⚖️ points for the LAWYER VISIT row
-- None added by this SOP.
+- ⚖️ If a payment is suspected fake or fraudulent: is there a duty to report, to whom, and by when? (Proposed for the single LAWYER VISIT row in the operations repo's `OPEN-ITEMS.md` — **not yet added; owner's permission asked 7 Dec 2026**.)
