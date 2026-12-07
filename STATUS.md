@@ -18,6 +18,8 @@
 - **Build task (ops project):** make the "Reason for the difference" box compulsory in the daily cash count when a figure differs (owner's rule 7 Dec 2026; portal makes it optional today).
 - **Owner action:** practice run — N and M each do the daily count once with the owner watching (D1 "Last tested").
 
+- **Order of work agreed 7 Dec 2026 🗣:** (1) protect the owner's Google account (SOP S1, being written), (2) set up the vault (Bitwarden, shared with N and M), (3) add N and M at each service, (4) then M1.
+
 ## Next (Claude + owner)
 - **Step 2 — SOPs.** First three: (a) ~~confirm a PayNow payment~~ drafted — still needs the owner's answers (Aspire screen; do auto-approved orders get checked afterwards?); (b) the monthly gold count — who goes, which portal figure to count against, what to do on a mismatch; (c) delivering a bar — steps from "paid" to "customer has it", ID check.
 - **Step 3 — builds (operations project):** pause-new-orders switch · one admin account per founder · encrypted off-site backup. Also pending there: chat-assistant prompt update for the new FAQ; `EDD_TEMPLATES_APPROVED` switch.

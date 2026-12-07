@@ -95,7 +95,7 @@ Do these **in order**. Do not delete anything. Do not make promises to customers
 
 **Status (owner, 7 Dec 2026 🗣): a Bitwarden account has just been created (the owner's own). Nothing is stored in it yet; N and M are not members; 2-step verification, backup codes and Google Inactive Account Manager are not done yet.** The owner pays the plan with his own card and claims it monthly from the company account 🗣 (7 Dec 2026). So today **nobody except the owner can log in to the cloud services.**
 
-> **Every cloud service was set up with "Sign in with Google" 🗣 (owner, 5 Dec 2026).** So there are **no separate passwords** at those services — **the owner's Google account IS the key to the whole business.**
+> **Every cloud service was set up with "Sign in with Google" 🗣 (owner, 5 Dec 2026) — using the owner's *personal* Google account 🗣 (7 Dec 2026).** 🔴 Whether any service uses a different account (check myaccount.google.com/connections). So there are **no separate passwords** at those services — **the owner's Google account IS the key to the whole business.**
 > If that one account is lost, locked or its owner unavailable, a successor is locked out of the domain, hosting, database, code and email-sending at once.
 > **Protecting that Google account, and adding N and M as second owners / members at each service, is therefore the first technical-succession task (§12 B).**
 
@@ -176,7 +176,7 @@ Do this in the password manager, not here; keep only the **method** here (never 
 
 | Service | Signs in with | 2-factor | Second owner added? |
 |---|---|---|---|
-| Namecheap · Netlify · Supabase · Stripe · Resend · Anthropic · GoldAPI · GitHub · Meta WhatsApp · Telegram · Cloudflare · Singpass · fal.ai | **"Sign in with Google"** 🗣 (owner, 5 Dec 2026: "all of them") — which Google account: 🔴 | 🔴 on the Google account? where are the codes? | 🔴 none yet |
+| Namecheap · Netlify · Supabase · Stripe · Resend · Anthropic · GoldAPI · GitHub · Meta WhatsApp · Telegram · Cloudflare · Singpass · fal.ai | **"Sign in with Google"** 🗣 (owner, 5 Dec 2026: "all of them") — which Google account: **the owner's personal Google account** 🗣 (7 Dec 2026) | 🔴 on the Google account? where are the codes? | 🔴 none yet |
 | Aspire · CIMB (banks) | 🔴 (bank logins; all three founders have access 🗣) | 🔴 | n/a |
 | Indigo (supplier portal / account) · Certis CISCO | 🔴 | 🔴 | n/a |
 
